@@ -8,6 +8,7 @@ import (
 
 	"golang.org/x/net/context"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials"
 )
 
 type server struct {
@@ -23,13 +24,23 @@ func (s *server) Add(ctx context.Context, req *pb.AddRequest) (*pb.AddResponse, 
 	}, nil
 }
 func main() {
+
+	cert := "cert.pem"
+	key := "key.pem"
 	port := ":50001"
 	lis, err := net.Listen("tcp", port)
 
 	if err != nil {
 		log.Fatal("Failed to connect", err)
 	}
-	grpcServer := grpc.NewServer()
+
+	creds, err := credentials.NewServerTLSFromFile(cert, key)
+
+	if err != nil {
+		log.Fatalln("Failed to laod credentials:", err)
+	}
+
+	grpcServer := grpc.NewServer(grpc.Creds(creds))
 
 	pb.RegisterCalculatorServer(grpcServer, &server{})
 

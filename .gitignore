@@ -1,0 +1,9 @@
+@"
+# TLS private keys and generated certificates
+*.pem
+*.key
+*.crt
+
+# Compiled binaries
+*.exe
+"@ | Set-Content -Path .gitignore -Encoding ascii
